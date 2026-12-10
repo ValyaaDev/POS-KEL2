@@ -7,5 +7,5 @@
     </div>
     <div class="panel"><div class="panel-head"><div><h3>Transaksi Terbaru</h3><p>Aktivitas penjualan terakhir</p></div><a href="index.php?page=reports" class="text-link">Lihat semua →</a></div>
     <?php if(!$recent): ?><div class="empty">Belum ada transaksi penjualan.</div><?php else: ?><div class="table-wrap"><table><thead><tr><th>Kode Transaksi</th><th>Tanggal</th><th>Kasir</th><th>Pembayaran</th><th>Total</th></tr></thead><tbody>
-    <?php foreach($recent as $r): ?><tr><td><b><?=e($r['kode_transaksi'])?></b></td><td><?=e(date('d/m/Y H:i',strtotime($r['tanggal_transaksi'])))?></td><td><?=e($r['nama_kasir'])?></td><td><span class="pill"><?=e($r['metode_pembayaran'])?></span></td><td><b><?=rupiah($r['total_harga'])?></b></td></tr><?php endforeach; ?>
+    <?php foreach($recent as $r): ?><tr><td><b><?=e($r['kode_transaksi'])?></b></td><td><?=e(date('d/m/Y H:i',strtotime($r['tanggal_transaksi'])))?></td><td><?=e($r['nama_kasir'])?></td><td><span class="pill"><?=e($r['metode_pembayaran'])?></span></td><td><b><?=rupiah($r['total_harga'])?></b><?php if($r['status']==='batal'): ?> <span class="pill">Batal</span><?php endif; ?></td></tr><?php endforeach; ?>
     </tbody></table></div><?php endif; ?></div>

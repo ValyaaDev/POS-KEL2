@@ -31,6 +31,7 @@ $actions = [
     'save_customer'   => ['PelangganController', 'save'],
     'delete_customer' => ['PelangganController', 'delete'],
     'checkout'        => ['TransaksiController', 'checkout'],
+    'void_transaction' => ['TransaksiController', 'void'],
 ];
 // Halaman (GET)
 $routes = [

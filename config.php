@@ -7,6 +7,9 @@ $dbname = 'pos_native';
 $dbuser = 'root';
 $dbpass = ''; // Sesuaikan jika MySQL Anda memakai password.
 
+// Tarif PPN (persen) yang ditambahkan ke setiap transaksi. Isi 0 jika toko tidak memungut PPN.
+const PPN_PERSEN = 0;
+
 try {
     $pdo = new PDO(
         "mysql:host={$host};dbname={$dbname};charset=utf8mb4",

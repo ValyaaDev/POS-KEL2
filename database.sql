@@ -42,11 +42,19 @@ CREATE TABLE IF NOT EXISTS transaksi (
   user_id INT NOT NULL,
   pelanggan_id INT DEFAULT NULL,
   tanggal_transaksi DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  subtotal DECIMAL(14,2) NOT NULL DEFAULT 0,
+  diskon DECIMAL(14,2) NOT NULL DEFAULT 0,
+  pajak DECIMAL(14,2) NOT NULL DEFAULT 0,
   total_harga DECIMAL(14,2) NOT NULL,
   metode_pembayaran ENUM('Tunai','QRIS','Transfer','Debit') NOT NULL DEFAULT 'Tunai',
   bayar DECIMAL(14,2) NOT NULL DEFAULT 0,
   kembalian DECIMAL(14,2) NOT NULL DEFAULT 0,
+  status ENUM('selesai','batal') NOT NULL DEFAULT 'selesai',
+  alasan_batal VARCHAR(255) DEFAULT NULL,
+  dibatalkan_at DATETIME DEFAULT NULL,
+  dibatalkan_oleh INT DEFAULT NULL,
   CONSTRAINT fk_transaksi_user FOREIGN KEY (user_id) REFERENCES users(id),
+  CONSTRAINT fk_transaksi_pembatal FOREIGN KEY (dibatalkan_oleh) REFERENCES users(id),
   CONSTRAINT fk_transaksi_pelanggan FOREIGN KEY (pelanggan_id) REFERENCES pelanggan(id)
     ON UPDATE CASCADE ON DELETE SET NULL
 ) ENGINE=InnoDB;

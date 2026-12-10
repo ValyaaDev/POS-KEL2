@@ -5,7 +5,13 @@ FITUR
 - Kasir: keranjang, hitung total, metode pembayaran, uang bayar, kembalian.
 - Checkout menyimpan transaksi dan detail transaksi serta mengurangi stok.
 - Laporan berdasarkan rentang tanggal dan cetak struk.
+- Diskon (nominal/persen) dan PPN (atur PPN_PERSEN di config.php).
+- Pembatalan (void) transaksi oleh admin: stok dikembalikan, data tetap tersimpan untuk audit.
+- Harga selalu diambil dari database saat checkout, item produk sama digabung, stok dikunci (anti oversell).
 - Prepared statement, password hashing, CSRF token, dan database transaction.
+
+UPGRADE DARI VERSI SEBELUMNYA
+Jalankan migration_transaksi.sql satu kali pada database pos_native.
 
 AKUN AWAL
 Admin : admin / admin123
